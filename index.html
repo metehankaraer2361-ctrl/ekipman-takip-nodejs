@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ekipman Takip</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">ENVANTER YÖNETİMİ</p>
+      <h1>Ekipman Takip</h1>
+      <p>Atölyedeki ekipmanları, stok adetlerini ve konumlarını takip et.</p>
+      <div class="metrics">
+        <div><strong id="kayit-sayisi">—</strong><span>Kayıtlı ekipman</span></div>
+        <div><strong id="toplam-stok">—</strong><span>Toplam adet</span></div>
+        <div><strong id="tukenen">—</strong><span>Stoğu tükenen</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="message" id="mesaj" role="status" hidden></p>
+    <div class="layout">
+      <section class="panel">
+        <h2 id="form-basligi">Yeni ekipman</h2>
+        <form id="ekipman-formu">
+          <label for="ad">Ekipman adı</label>
+          <input id="ad" name="ad" required minlength="2" maxlength="80" placeholder="Örn. Dijital multimetre">
+          <label for="kategori">Kategori</label>
+          <input id="kategori" name="kategori" required maxlength="40" placeholder="Örn. Ölçüm">
+          <label for="stok">Stok adedi</label>
+          <input id="stok" name="stok" required type="number" min="0" max="99999" step="1" value="1">
+          <label for="konum">Konum</label>
+          <input id="konum" name="konum" required maxlength="60" placeholder="Örn. Dolap A / Raf 2">
+          <div class="actions form-actions">
+            <button id="kaydet" type="submit">Ekipman ekle</button>
+            <button id="vazgec" type="button" class="secondary" hidden>Vazgeç</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel inventory" aria-labelledby="liste-basligi">
+        <div class="inventory-head">
+          <h2 id="liste-basligi">Ekipman listesi</h2>
+          <input id="ara" type="search" aria-label="Ekipman ara" placeholder="Ad, kategori veya konum ara">
+        </div>
+        <p class="empty" id="bos">Kayıtlar yükleniyor…</p>
+        <div class="table-scroll" id="tablo" hidden>
+          <table>
+            <thead><tr><th>Ekipman</th><th>Kategori</th><th>Konum</th><th>Stok</th><th>İşlemler</th></tr></thead>
+            <tbody id="liste"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

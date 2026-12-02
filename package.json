@@ -1,0 +1,9 @@
+{
+  "name": "ekipman-takip",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express ve MongoDB ile ekipman envanteri",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node --env-file-if-exists=.env server.js" },
+  "dependencies": { "express": "^5.1.0", "mongodb": "^6.21.0" }
+}
